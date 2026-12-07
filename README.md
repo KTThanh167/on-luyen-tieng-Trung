@@ -12,6 +12,8 @@ lịch sử vào lần sau. Dữ liệu chỉ có trên trình duyệt và thi�
 sẽ xóa lịch sử này.
 Mặc định lịch sử hiển thị ba bộ gần nhất; chọn **Xem thêm** để mở toàn bộ.
 Dùng nút `…` để đổi tên hoặc nút `×` để xóa một bộ sau khi xác nhận.
+Trong cùng phiên, nếu quay lại danh sách và bắt đầu lại mà không chỉnh sửa từ,
+hệ thống sẽ không tạo thêm bộ trùng; danh sách đã thay đổi sẽ được lưu thành bộ mới.
 
 ## Đưa trang lên GitHub Pages
 

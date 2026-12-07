@@ -24,6 +24,7 @@ let savedReviews = hasHistoryPanel ? loadSavedReviews() : [];
 let showAllReviews = false;
 let shuffledWords = [];
 let currentIndex = 0;
+let lastSavedWords = null;
 
 function getWords() {
   return wordInput.value
@@ -257,8 +258,16 @@ function persistReviews(updatedReviews) {
   return true;
 }
 
+function areWordsUnchanged(words) {
+  return (
+    lastSavedWords !== null &&
+    words.length === lastSavedWords.length &&
+    words.every((word, index) => word === lastSavedWords[index])
+  );
+}
+
 function saveReview(words) {
-  if (!hasHistoryPanel) return;
+  if (!hasHistoryPanel || areWordsUnchanged(words)) return;
 
   showAllReviews = false;
   const review = {
@@ -266,7 +275,9 @@ function saveReview(words) {
     name: "",
     words: [...words],
   };
-  persistReviews([review, ...savedReviews]);
+  if (persistReviews([review, ...savedReviews])) {
+    lastSavedWords = [...words];
+  }
 }
 
 function saveReviewName(index, name) {
@@ -309,6 +320,7 @@ function startReview(words = getWords(), saveToHistory = true) {
 function startSavedReview(review) {
   wordInput.value = review.words.join("\n");
   updateWordCount();
+  lastSavedWords = [...review.words];
   startReview(review.words, false);
 }
 
