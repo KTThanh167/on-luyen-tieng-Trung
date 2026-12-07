@@ -4,7 +4,7 @@ Trang ôn từ vựng tĩnh, không cần cài đặt thư viện hay máy chủ
 một dòng, bắt đầu ôn để xáo trộn danh sách, rồi chuyển từ bằng nút hoặc phím
 Space.
 
-Trang học: <https://KTThanh167.github.io/-n-luy-n-ti-ng-Trung/>
+Trang học: <https://ktthanh167.github.io/on-luyen-tieng-Trung/>
 
 Danh sách từ chỉ nằm trong phiên sử dụng của mỗi người; trang web không lưu,
 đồng bộ hay chia sẻ danh sách giữa các bạn.
