@@ -15,8 +15,11 @@ const historyCount = document.querySelector("#history-count");
 const historyEmpty = document.querySelector("#history-empty");
 const historyMessage = document.querySelector("#history-message");
 
+const hasHistoryPanel = Boolean(
+  historyList && historyCount && historyEmpty && historyMessage,
+);
 const historyStorageKey = "on-tu-tieng-trung.review-history.v1";
-let savedReviews = loadSavedReviews();
+let savedReviews = hasHistoryPanel ? loadSavedReviews() : [];
 let shuffledWords = [];
 let currentIndex = 0;
 
@@ -52,6 +55,7 @@ function renderWord() {
 }
 
 function showHistoryMessage(message) {
+  if (!historyMessage) return;
   historyMessage.textContent = message;
   historyMessage.hidden = false;
 }
@@ -135,6 +139,8 @@ function renderHistory() {
 }
 
 function saveReview(words) {
+  if (!hasHistoryPanel) return;
+
   const review = {
     savedAt: new Date().toISOString(),
     words: [...words],
@@ -221,5 +227,5 @@ document.addEventListener("keydown", (event) => {
   if (!nextButton.hidden) showNextWord();
 });
 
-renderHistory();
+if (hasHistoryPanel) renderHistory();
 updateWordCount();
