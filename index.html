@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ôn từ vựng tiếng Trung theo thứ tự ngẫu nhiên."
+    />
+    <title>Ôn từ tiếng Trung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+SC:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Ôn từ, về trang đầu">
+          <span>Ôn tập</span>
+        </a>
+        <span class="topbar-note">Góc học tập của bạn</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div class="eyebrow"><span></span> HỌC MỘT CHÚT MỖI NGÀY</div>
+        <h1 id="page-title">Hôm nay mình học gì?</h1>
+        <p>Thêm từ mới vào danh sách, rồi để trí nhớ dẫn lối.</p>
+      </section>
+
+      <section class="workspace" aria-label="Khu vực ôn từ">
+        <section class="panel setup-panel" id="setup-panel" aria-labelledby="list-title">
+          <div class="panel-heading">
+            <div>
+              <span class="step-label">BƯỚC 01</span>
+              <h2 id="list-title">Từ mới hôm nay</h2>
+            </div>
+            <span class="count-pill" id="word-count">0 từ</span>
+          </div>
+
+          <label class="sr-only" for="word-input">Danh sách từ mới</label>
+          <textarea
+            id="word-input"
+            placeholder="你好 — xin chào&#10;谢谢 — cảm ơn&#10;朋友 — bạn bè"
+            spellcheck="false"
+          ></textarea>
+          <div class="input-hint">
+            <span class="hint-icon" aria-hidden="true">↵</span>
+            Mỗi từ một dòng. Bạn có thể ghi thêm nghĩa bên cạnh.
+          </div>
+          <p class="error-message" id="error-message" role="alert" hidden>
+            Hãy nhập ít nhất một từ để bắt đầu nhé.
+          </p>
+          <button class="button button-primary start-button" id="start-button" type="button">
+            <span>Bắt đầu ôn tập</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+        </section>
+
+        <section class="panel study-panel" id="study-panel" aria-labelledby="study-title" hidden>
+          <div class="panel-heading study-heading">
+            <div>
+              <span class="step-label">BƯỚC 02</span>
+              <h2 id="study-title">Tập trung một chút</h2>
+            </div>
+            <span class="count-pill" id="progress-count" aria-live="polite"></span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+
+          <div class="flashcard" aria-live="polite" aria-atomic="true">
+            <span class="card-caption" id="card-caption">TỪ TIẾP THEO</span>
+            <p class="word-display" id="word-display"></p>
+            <span class="card-decoration" aria-hidden="true">记</span>
+          </div>
+
+          <div class="study-controls">
+            <span class="keyboard-hint">nhấn <kbd>space</kbd> để chuyển</span>
+            <button class="button button-primary next-button" id="next-button" type="button">
+              <span id="next-button-label">Từ tiếp theo</span>
+              <span class="button-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="completion-message" id="completion-message" role="status" hidden>
+            <span class="completion-icon" aria-hidden="true">✓</span>
+            <div>
+              <strong>Bạn đã hoàn thành ôn tập bài học hôm nay!</strong>
+              <p>Tuyệt lắm — từng chút một, bạn đang tiến bộ mỗi ngày.</p>
+            </div>
+          </div>
+          <button class="text-button" id="back-button" type="button">← Quay lại danh sách</button>
+        </section>
+
+        <aside class="tip-card">
+          <span class="tip-sparkle" aria-hidden="true">✳</span>
+          <div>
+            <strong>Mẹo nhỏ</strong>
+            <p>Thử đọc thành tiếng trước khi chuyển sang từ tiếp theo nhé.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer class="footer">慢慢来 · Học chậm mà chắc</footer>
+    </main>
+  </body>
+</html>

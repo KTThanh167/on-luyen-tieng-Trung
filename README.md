@@ -1,0 +1,31 @@
+# Ôn từ tiếng Trung
+
+Trang ôn từ vựng tĩnh, không cần cài đặt thư viện hay máy chủ. Nhập mỗi từ trên
+một dòng, bắt đầu ôn để xáo trộn danh sách, rồi chuyển từ bằng nút hoặc phím
+Space.
+
+Danh sách từ chỉ nằm trong phiên sử dụng của mỗi người; trang web không lưu,
+đồng bộ hay chia sẻ danh sách giữa các bạn.
+
+## Đưa trang lên GitHub Pages
+
+1. Tạo một repository **Public** mới trên GitHub. Không chọn tạo README hoặc
+   thêm tệp nào khác khi tạo repository.
+2. Mở PowerShell tại thư mục dự án, rồi chạy các lệnh sau. Thay
+   `<USERNAME>` và `<REPO>` bằng tên tài khoản và tên repository của bạn:
+
+   ```powershell
+   git init -b main
+   git add index.html styles.css app.js README.md .github/workflows/deploy.yml
+   git commit -m "Add Chinese vocabulary review site"
+   git remote add origin https://github.com/<USERNAME>/<REPO>.git
+   git push -u origin main
+   ```
+
+3. Trong repository trên GitHub, vào **Settings → Pages**, chọn
+   **GitHub Actions** làm nguồn triển khai.
+4. Chờ workflow **Deploy static site to GitHub Pages** chạy thành công trong
+   thẻ **Actions**. Địa chỉ trang sẽ là
+   `https://<USERNAME>.github.io/<REPO>/`.
+
+Các lần push tiếp theo lên nhánh `main` sẽ tự động cập nhật trang.
