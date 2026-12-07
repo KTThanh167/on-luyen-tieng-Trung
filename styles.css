@@ -314,9 +314,16 @@ textarea:focus {
   list-style: none;
 }
 
+.history-item-row {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+}
+
 .history-item {
   display: block;
-  width: 100%;
+  min-width: 0;
+  flex: 1;
   padding: 9px 10px;
   border: 1px solid var(--line);
   border-radius: 9px;
@@ -324,6 +331,29 @@ textarea:focus {
   background: #fff;
   text-align: left;
   transition: border-color 150ms ease, background 150ms ease;
+}
+
+.history-rename-toggle {
+  width: 32px;
+  flex: 0 0 32px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  background: #fff;
+  font-size: 19px;
+  line-height: 1;
+}
+
+.history-rename-toggle:hover {
+  border-color: #b6cbbb;
+  color: var(--green);
+  background: #f9fbf7;
+}
+
+.history-rename-toggle:focus-visible,
+.history-name-button:focus-visible {
+  outline: 3px solid rgba(55, 104, 84, 0.3);
+  outline-offset: 2px;
 }
 
 .history-item:hover {
@@ -349,8 +379,19 @@ textarea:focus {
   font-weight: 600;
 }
 
+.history-title {
+  overflow: hidden;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .history-date {
-  color: var(--green);
+  display: block;
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 400;
 }
 
 .history-word-count {
@@ -366,6 +407,67 @@ textarea:focus {
   font-size: 10px;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.history-rename {
+  display: grid;
+  gap: 7px;
+  margin-top: 7px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fbfcf8;
+}
+
+.history-rename-input {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  outline: none;
+  color: var(--ink);
+  background: #fff;
+  font-size: 11px;
+}
+
+.history-rename-input:focus {
+  border-color: #85a895;
+  box-shadow: 0 0 0 2px rgba(55, 104, 84, 0.1);
+}
+
+.history-rename-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.history-name-button {
+  padding: 5px 9px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.history-name-save {
+  border: 1px solid var(--green);
+  color: #fff;
+  background: var(--green);
+}
+
+.history-name-save:hover {
+  background: var(--green-dark);
+}
+
+.history-name-cancel {
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: #fff;
+}
+
+.history-rename-error {
+  color: #a34739;
+  font-size: 9px;
 }
 
 .history-empty,

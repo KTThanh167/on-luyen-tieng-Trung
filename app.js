@@ -66,6 +66,7 @@ function isSavedReview(review) {
     typeof review === "object" &&
     typeof review.savedAt === "string" &&
     !Number.isNaN(Date.parse(review.savedAt)) &&
+    (review.name === undefined || typeof review.name === "string") &&
     Array.isArray(review.words) &&
     review.words.length > 0 &&
     review.words.every((word) => typeof word === "string")
@@ -103,50 +104,120 @@ function renderHistory() {
   historyEmpty.hidden = savedReviews.length > 0;
   historyList.hidden = savedReviews.length === 0;
 
-  savedReviews.forEach((review) => {
+  savedReviews.forEach((review, index) => {
     const savedDate = new Intl.DateTimeFormat("vi-VN", {
       dateStyle: "medium",
       timeStyle: "short",
     }).format(new Date(review.savedAt));
+    const title = review.name?.trim() || "Bộ từ";
     const item = document.createElement("li");
-    const button = document.createElement("button");
+    const row = document.createElement("div");
+    const reviewButton = document.createElement("button");
+    const renameToggle = document.createElement("button");
     const details = document.createElement("span");
-    const date = document.createElement("span");
+    const name = document.createElement("span");
     const count = document.createElement("span");
+    const date = document.createElement("span");
     const preview = document.createElement("span");
+    const renamePanel = document.createElement("div");
+    const renameInput = document.createElement("input");
+    const renameActions = document.createElement("div");
+    const saveNameButton = document.createElement("button");
+    const cancelRenameButton = document.createElement("button");
+    const renameError = document.createElement("p");
+    const inputId = `history-name-${index}`;
 
-    button.className = "history-item";
-    button.type = "button";
-    button.setAttribute(
+    row.className = "history-item-row";
+    reviewButton.className = "history-item";
+    reviewButton.type = "button";
+    reviewButton.setAttribute(
       "aria-label",
-      `Ôn lại bộ từ ngày ${savedDate}, ${review.words.length} từ`,
+      `Ôn lại ${title}, ngày ${savedDate}, ${review.words.length} từ`,
     );
+    name.className = "history-title";
+    name.textContent = title;
     details.className = "history-item-details";
-    date.className = "history-date";
-    date.textContent = savedDate;
     count.className = "history-word-count";
     count.textContent = `${review.words.length} từ`;
+    date.className = "history-date";
+    date.textContent = savedDate;
     preview.className = "history-preview";
     preview.textContent = review.words.slice(0, 3).join(" · ");
     if (review.words.length > 3) preview.textContent += " …";
 
-    details.append(date, count);
-    button.append(details, preview);
-    button.addEventListener("click", () => startSavedReview(review));
-    item.append(button);
+    details.append(name, count);
+    reviewButton.append(details, date, preview);
+    reviewButton.addEventListener("click", () => startSavedReview(review));
+
+    renameToggle.className = "history-rename-toggle";
+    renameToggle.type = "button";
+    renameToggle.textContent = "…";
+    renameToggle.setAttribute("aria-label", `Đổi tên ${title}`);
+    renameToggle.setAttribute("aria-expanded", "false");
+
+    renamePanel.className = "history-rename";
+    renamePanel.hidden = true;
+    renameInput.className = "history-rename-input";
+    renameInput.id = inputId;
+    renameInput.type = "text";
+    renameInput.maxLength = 60;
+    renameInput.placeholder = "Tên bộ từ";
+    renameInput.value = review.name || "";
+    renameInput.setAttribute("aria-label", "Tên bộ từ");
+
+    renameActions.className = "history-rename-actions";
+    saveNameButton.className = "history-name-button history-name-save";
+    saveNameButton.type = "button";
+    saveNameButton.textContent = "Lưu";
+    cancelRenameButton.className = "history-name-button history-name-cancel";
+    cancelRenameButton.type = "button";
+    cancelRenameButton.textContent = "Hủy";
+    renameError.className = "history-rename-error";
+    renameError.setAttribute("role", "alert");
+    renameError.textContent = "Tên bộ không được để trống.";
+    renameError.hidden = true;
+
+    const saveName = () => {
+      const newName = renameInput.value.trim();
+      if (!newName) {
+        renameError.hidden = false;
+        renameInput.focus();
+        return;
+      }
+
+      saveReviewName(index, newName);
+    };
+
+    renameToggle.addEventListener("click", () => {
+      const isOpening = renamePanel.hidden;
+      renamePanel.hidden = !isOpening;
+      renameToggle.setAttribute("aria-expanded", String(isOpening));
+      renameError.hidden = true;
+      if (isOpening) {
+        renameInput.value = review.name || "";
+        renameInput.focus();
+      }
+    });
+    saveNameButton.addEventListener("click", saveName);
+    cancelRenameButton.addEventListener("click", () => {
+      renamePanel.hidden = true;
+      renameToggle.setAttribute("aria-expanded", "false");
+      renameError.hidden = true;
+    });
+    renameInput.addEventListener("keydown", (event) => {
+      if (event.key === "Enter") saveName();
+      if (event.key === "Escape") cancelRenameButton.click();
+    });
+
+    renameActions.append(saveNameButton, cancelRenameButton);
+    renamePanel.append(renameInput, renameActions, renameError);
+    row.append(reviewButton, renameToggle);
+    item.append(row, renamePanel);
     historyList.append(item);
   });
 }
 
-function saveReview(words) {
-  if (!hasHistoryPanel) return;
-
-  const review = {
-    savedAt: new Date().toISOString(),
-    words: [...words],
-  };
-  const updatedReviews = [review, ...savedReviews];
-
+function persistReviews(updatedReviews) {
   try {
     window.localStorage.setItem(historyStorageKey, JSON.stringify(updatedReviews));
   } catch (error) {
@@ -163,6 +234,25 @@ function saveReview(words) {
   savedReviews = updatedReviews;
   historyMessage.hidden = true;
   renderHistory();
+  return true;
+}
+
+function saveReview(words) {
+  if (!hasHistoryPanel) return;
+
+  const review = {
+    savedAt: new Date().toISOString(),
+    name: "",
+    words: [...words],
+  };
+  persistReviews([review, ...savedReviews]);
+}
+
+function saveReviewName(index, name) {
+  const updatedReviews = savedReviews.map((review, reviewIndex) =>
+    reviewIndex === index ? { ...review, name } : review,
+  );
+  persistReviews(updatedReviews);
 }
 
 function startReview(words = getWords(), saveToHistory = true) {
