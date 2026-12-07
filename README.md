@@ -6,8 +6,10 @@ Space.
 
 Trang học: <https://ktthanh167.github.io/on-luyen-tieng-Trung/>
 
-Danh sách từ chỉ nằm trong phiên sử dụng của mỗi người; trang web không lưu,
-đồng bộ hay chia sẻ danh sách giữa các bạn.
+Các bộ từ đã ôn được lưu trong bộ nhớ của trình duyệt để bạn có thể mở lại từ
+lịch sử vào lần sau. Dữ liệu chỉ có trên trình duyệt và thiết bị đó, không được
+đồng bộ hay chia sẻ giữa các bạn. Xóa dữ liệu trang web trong trình duyệt cũng
+sẽ xóa lịch sử này.
 
 ## Đưa trang lên GitHub Pages
 

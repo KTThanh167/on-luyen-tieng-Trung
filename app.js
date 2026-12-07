@@ -10,7 +10,13 @@ const nextButton = document.querySelector("#next-button");
 const nextButtonLabel = document.querySelector("#next-button-label");
 const completionMessage = document.querySelector("#completion-message");
 const cardCaption = document.querySelector("#card-caption");
+const historyList = document.querySelector("#history-list");
+const historyCount = document.querySelector("#history-count");
+const historyEmpty = document.querySelector("#history-empty");
+const historyMessage = document.querySelector("#history-message");
 
+const historyStorageKey = "on-tu-tieng-trung.review-history.v1";
+let savedReviews = loadSavedReviews();
 let shuffledWords = [];
 let currentIndex = 0;
 
@@ -45,14 +51,122 @@ function renderWord() {
   nextButtonLabel.textContent = currentIndex === total - 1 ? "Hoàn thành" : "Từ tiếp theo";
 }
 
-function startReview() {
-  const words = getWords();
+function showHistoryMessage(message) {
+  historyMessage.textContent = message;
+  historyMessage.hidden = false;
+}
+
+function isSavedReview(review) {
+  return (
+    review !== null &&
+    typeof review === "object" &&
+    typeof review.savedAt === "string" &&
+    !Number.isNaN(Date.parse(review.savedAt)) &&
+    Array.isArray(review.words) &&
+    review.words.length > 0 &&
+    review.words.every((word) => typeof word === "string")
+  );
+}
+
+function loadSavedReviews() {
+  try {
+    const storedReviews = window.localStorage.getItem(historyStorageKey);
+    if (storedReviews === null) return [];
+
+    const parsedReviews = JSON.parse(storedReviews);
+    if (!Array.isArray(parsedReviews) || !parsedReviews.every(isSavedReview)) {
+      showHistoryMessage("Lịch sử lưu trữ không đọc được trong trình duyệt này.");
+      return [];
+    }
+
+    return parsedReviews;
+  } catch (error) {
+    if (error instanceof SyntaxError) {
+      showHistoryMessage("Lịch sử lưu trữ không đọc được trong trình duyệt này.");
+      return [];
+    }
+    if (error instanceof DOMException && error.name === "SecurityError") {
+      showHistoryMessage("Trình duyệt đang chặn bộ nhớ lưu lịch sử ôn tập.");
+      return [];
+    }
+    throw error;
+  }
+}
+
+function renderHistory() {
+  historyList.replaceChildren();
+  historyCount.textContent = `${savedReviews.length} bộ`;
+  historyEmpty.hidden = savedReviews.length > 0;
+  historyList.hidden = savedReviews.length === 0;
+
+  savedReviews.forEach((review) => {
+    const savedDate = new Intl.DateTimeFormat("vi-VN", {
+      dateStyle: "medium",
+      timeStyle: "short",
+    }).format(new Date(review.savedAt));
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const details = document.createElement("span");
+    const date = document.createElement("span");
+    const count = document.createElement("span");
+    const preview = document.createElement("span");
+
+    button.className = "history-item";
+    button.type = "button";
+    button.setAttribute(
+      "aria-label",
+      `Ôn lại bộ từ ngày ${savedDate}, ${review.words.length} từ`,
+    );
+    details.className = "history-item-details";
+    date.className = "history-date";
+    date.textContent = savedDate;
+    count.className = "history-word-count";
+    count.textContent = `${review.words.length} từ`;
+    preview.className = "history-preview";
+    preview.textContent = review.words.slice(0, 3).join(" · ");
+    if (review.words.length > 3) preview.textContent += " …";
+
+    details.append(date, count);
+    button.append(details, preview);
+    button.addEventListener("click", () => startSavedReview(review));
+    item.append(button);
+    historyList.append(item);
+  });
+}
+
+function saveReview(words) {
+  const review = {
+    savedAt: new Date().toISOString(),
+    words: [...words],
+  };
+  const updatedReviews = [review, ...savedReviews];
+
+  try {
+    window.localStorage.setItem(historyStorageKey, JSON.stringify(updatedReviews));
+  } catch (error) {
+    if (
+      error instanceof DOMException &&
+      ["QuotaExceededError", "SecurityError"].includes(error.name)
+    ) {
+      showHistoryMessage("Không thể lưu lịch sử. Hãy kiểm tra dung lượng hoặc cài đặt trình duyệt.");
+      return;
+    }
+    throw error;
+  }
+
+  savedReviews = updatedReviews;
+  historyMessage.hidden = true;
+  renderHistory();
+}
+
+function startReview(words = getWords(), saveToHistory = true) {
   if (words.length === 0) {
     errorMessage.hidden = false;
     wordInput.focus();
     return;
   }
 
+  if (saveToHistory) saveReview(words);
   shuffledWords = shuffle(words);
   currentIndex = 0;
   completionMessage.hidden = true;
@@ -60,6 +174,12 @@ function startReview() {
   studyPanel.hidden = false;
   renderWord();
   nextButton.focus();
+}
+
+function startSavedReview(review) {
+  wordInput.value = review.words.join("\n");
+  updateWordCount();
+  startReview(review.words, false);
 }
 
 function showNextWord() {
@@ -81,7 +201,7 @@ function returnToList() {
   wordInput.focus();
 }
 
-document.querySelector("#start-button").addEventListener("click", startReview);
+document.querySelector("#start-button").addEventListener("click", () => startReview());
 nextButton.addEventListener("click", showNextWord);
 document.querySelector("#back-button").addEventListener("click", returnToList);
 wordInput.addEventListener("input", updateWordCount);
@@ -101,4 +221,5 @@ document.addEventListener("keydown", (event) => {
   if (!nextButton.hidden) showNextWord();
 });
 
+renderHistory();
 updateWordCount();

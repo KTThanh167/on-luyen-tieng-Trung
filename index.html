@@ -98,11 +98,29 @@
           <button class="text-button" id="back-button" type="button">← Quay lại danh sách</button>
         </section>
 
-        <aside class="tip-card">
-          <span class="tip-sparkle" aria-hidden="true">✳</span>
-          <div>
-            <strong>Mẹo nhỏ</strong>
-            <p>Thử đọc thành tiếng trước khi chuyển sang từ tiếp theo nhé.</p>
+        <aside class="sidebar" aria-label="Lịch sử và mẹo học">
+          <section class="history-card" aria-labelledby="history-title">
+            <div class="history-heading">
+              <div>
+                <span class="step-label">LỊCH SỬ ÔN TẬP</span>
+                <h2 id="history-title">Ôn lại từ cũ</h2>
+              </div>
+              <span class="count-pill" id="history-count">0 bộ</span>
+            </div>
+            <ul class="history-list" id="history-list" aria-label="Các bộ từ đã lưu"></ul>
+            <p class="history-empty" id="history-empty">
+              Các bộ từ bạn bắt đầu ôn sẽ được lưu ở đây.
+            </p>
+            <p class="history-note">Chỉ lưu trên trình duyệt này, không đồng bộ thiết bị.</p>
+            <p class="history-message" id="history-message" role="alert" hidden></p>
+          </section>
+
+          <div class="tip-card">
+            <span class="tip-sparkle" aria-hidden="true">✳</span>
+            <div>
+              <strong>Mẹo nhỏ</strong>
+              <p>Thử đọc thành tiếng trước khi chuyển sang từ tiếp theo nhé.</p>
+            </div>
           </div>
         </aside>
       </section>
