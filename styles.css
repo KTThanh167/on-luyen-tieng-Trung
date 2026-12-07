@@ -320,6 +320,12 @@ textarea:focus {
   gap: 4px;
 }
 
+.history-item-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 4px;
+}
+
 .history-item {
   display: block;
   min-width: 0;
@@ -344,13 +350,30 @@ textarea:focus {
   line-height: 1;
 }
 
+.history-delete-toggle {
+  width: 32px;
+  flex: 0 0 32px;
+  border: 1px solid #eadbd7;
+  border-radius: 9px;
+  color: #a34739;
+  background: #fff;
+  font-size: 17px;
+  line-height: 1;
+}
+
 .history-rename-toggle:hover {
   border-color: #b6cbbb;
   color: var(--green);
   background: #f9fbf7;
 }
 
+.history-delete-toggle:hover {
+  border-color: #d7aaa0;
+  background: #fff7f5;
+}
+
 .history-rename-toggle:focus-visible,
+.history-delete-toggle:focus-visible,
 .history-name-button:focus-visible {
   outline: 3px solid rgba(55, 104, 84, 0.3);
   outline-offset: 2px;
@@ -468,6 +491,28 @@ textarea:focus {
 .history-rename-error {
   color: #a34739;
   font-size: 9px;
+}
+
+.history-more-button {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 7px;
+  border: 0;
+  border-radius: 7px;
+  color: var(--green);
+  background: transparent;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.history-more-button:hover {
+  background: #f0f3e9;
+}
+
+.history-more-button:focus-visible {
+  outline: 3px solid rgba(55, 104, 84, 0.3);
+  outline-offset: 2px;
 }
 
 .history-empty,

@@ -10,7 +10,8 @@ Các bộ từ đã ôn được lưu trong bộ nhớ của trình duyệt đ�
 lịch sử vào lần sau. Dữ liệu chỉ có trên trình duyệt và thiết bị đó, không được
 đồng bộ hay chia sẻ giữa các bạn. Xóa dữ liệu trang web trong trình duyệt cũng
 sẽ xóa lịch sử này.
-Bạn có thể dùng nút `…` cạnh một bộ để đổi tên bộ từ.
+Mặc định lịch sử hiển thị ba bộ gần nhất; chọn **Xem thêm** để mở toàn bộ.
+Dùng nút `…` để đổi tên hoặc nút `×` để xóa một bộ sau khi xác nhận.
 
 ## Đưa trang lên GitHub Pages
 

@@ -14,12 +14,14 @@ const historyList = document.querySelector("#history-list");
 const historyCount = document.querySelector("#history-count");
 const historyEmpty = document.querySelector("#history-empty");
 const historyMessage = document.querySelector("#history-message");
+const historyMoreButton = document.querySelector("#history-more-button");
 
 const hasHistoryPanel = Boolean(
-  historyList && historyCount && historyEmpty && historyMessage,
+  historyList && historyCount && historyEmpty && historyMessage && historyMoreButton,
 );
 const historyStorageKey = "on-tu-tieng-trung.review-history.v1";
 let savedReviews = hasHistoryPanel ? loadSavedReviews() : [];
+let showAllReviews = false;
 let shuffledWords = [];
 let currentIndex = 0;
 
@@ -99,12 +101,21 @@ function loadSavedReviews() {
 }
 
 function renderHistory() {
+  if (savedReviews.length <= 3) showAllReviews = false;
+
   historyList.replaceChildren();
   historyCount.textContent = `${savedReviews.length} bộ`;
   historyEmpty.hidden = savedReviews.length > 0;
   historyList.hidden = savedReviews.length === 0;
+  historyMoreButton.hidden = savedReviews.length <= 3;
+  historyMoreButton.textContent = showAllReviews
+    ? "Thu gọn"
+    : `Xem thêm (${savedReviews.length - 3})`;
+  historyMoreButton.setAttribute("aria-expanded", String(showAllReviews));
 
   savedReviews.forEach((review, index) => {
+    if (!showAllReviews && index >= 3) return;
+
     const savedDate = new Intl.DateTimeFormat("vi-VN", {
       dateStyle: "medium",
       timeStyle: "short",
@@ -112,8 +123,10 @@ function renderHistory() {
     const title = review.name?.trim() || "Bộ từ";
     const item = document.createElement("li");
     const row = document.createElement("div");
+    const actions = document.createElement("div");
     const reviewButton = document.createElement("button");
     const renameToggle = document.createElement("button");
+    const deleteToggle = document.createElement("button");
     const details = document.createElement("span");
     const name = document.createElement("span");
     const count = document.createElement("span");
@@ -154,6 +167,10 @@ function renderHistory() {
     renameToggle.textContent = "…";
     renameToggle.setAttribute("aria-label", `Đổi tên ${title}`);
     renameToggle.setAttribute("aria-expanded", "false");
+    deleteToggle.className = "history-delete-toggle";
+    deleteToggle.type = "button";
+    deleteToggle.textContent = "×";
+    deleteToggle.setAttribute("aria-label", `Xóa ${title}`);
 
     renamePanel.className = "history-rename";
     renamePanel.hidden = true;
@@ -208,10 +225,13 @@ function renderHistory() {
       if (event.key === "Enter") saveName();
       if (event.key === "Escape") cancelRenameButton.click();
     });
+    deleteToggle.addEventListener("click", () => deleteReview(index, title));
 
     renameActions.append(saveNameButton, cancelRenameButton);
     renamePanel.append(renameInput, renameActions, renameError);
-    row.append(reviewButton, renameToggle);
+    actions.className = "history-item-actions";
+    actions.append(renameToggle, deleteToggle);
+    row.append(reviewButton, actions);
     item.append(row, renamePanel);
     historyList.append(item);
   });
@@ -240,6 +260,7 @@ function persistReviews(updatedReviews) {
 function saveReview(words) {
   if (!hasHistoryPanel) return;
 
+  showAllReviews = false;
   const review = {
     savedAt: new Date().toISOString(),
     name: "",
@@ -253,6 +274,19 @@ function saveReviewName(index, name) {
     reviewIndex === index ? { ...review, name } : review,
   );
   persistReviews(updatedReviews);
+}
+
+function deleteReview(index, title) {
+  if (!window.confirm(`Xóa “${title}” khỏi lịch sử ôn tập? Bạn không thể hoàn tác.`)) {
+    return;
+  }
+
+  persistReviews(savedReviews.filter((_, reviewIndex) => reviewIndex !== index));
+}
+
+function toggleReviewHistory() {
+  showAllReviews = !showAllReviews;
+  renderHistory();
 }
 
 function startReview(words = getWords(), saveToHistory = true) {
@@ -301,6 +335,7 @@ document.querySelector("#start-button").addEventListener("click", () => startRev
 nextButton.addEventListener("click", showNextWord);
 document.querySelector("#back-button").addEventListener("click", returnToList);
 wordInput.addEventListener("input", updateWordCount);
+historyMoreButton?.addEventListener("click", toggleReviewHistory);
 
 document.addEventListener("keydown", (event) => {
   if (event.code !== "Space" || studyPanel.hidden) return;
