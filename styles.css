@@ -173,6 +173,57 @@ p {
   white-space: nowrap;
 }
 
+.preset-hint {
+  margin-bottom: 9px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.preset-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 15px;
+}
+
+.preset-button {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 6px;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--ink);
+  background: #fff;
+  text-align: left;
+  transition: border-color 150ms ease, background 150ms ease;
+}
+
+.preset-button:hover {
+  border-color: #b6cbbb;
+  background: #f9fbf7;
+}
+
+.preset-button:focus-visible {
+  outline: 3px solid rgba(55, 104, 84, 0.3);
+  outline-offset: 2px;
+}
+
+.preset-title {
+  color: var(--green);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.preset-words {
+  color: var(--muted);
+  font-size: 9px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
 textarea {
   display: block;
   width: 100%;

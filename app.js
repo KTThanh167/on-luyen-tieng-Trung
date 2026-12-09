@@ -15,6 +15,18 @@ const historyCount = document.querySelector("#history-count");
 const historyEmpty = document.querySelector("#history-empty");
 const historyMessage = document.querySelector("#history-message");
 const historyMoreButton = document.querySelector("#history-more-button");
+const presetButtons = document.querySelectorAll(".preset-button");
+
+const vocabularyPresets = {
+  "thanh-mau": [
+    "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j",
+    "q", "x", "zh", "ch", "sh", "r", "z", "c", "s", "y", "w",
+  ],
+  "van-mau": [
+    "a", "ai", "ao", "an", "ang", "o", "ou", "ong", "e", "ei", "en", "eng",
+    "er", "i", "ia", "ie", "iao", "iou", "ian", "in", "ing", "iang", "iong",
+  ],
+};
 
 const hasHistoryPanel = Boolean(
   historyList && historyCount && historyEmpty && historyMessage && historyMoreButton,
@@ -37,6 +49,25 @@ function updateWordCount() {
   const count = getWords().length;
   wordCount.textContent = `${count} từ`;
   errorMessage.hidden = true;
+}
+
+function selectVocabularyPreset(event) {
+  const button = event.currentTarget;
+  const words = vocabularyPresets[button.dataset.preset];
+  if (!words) return;
+
+  wordInput.value = words.join("\n");
+  updateWordCount();
+  wordInput.focus();
+}
+
+function initializeVocabularyPresets() {
+  for (const button of presetButtons) {
+    const words = vocabularyPresets[button.dataset.preset];
+    const preview = button.querySelector(".preset-words");
+    if (words && preview) preview.textContent = words.join(" · ");
+    button.addEventListener("click", selectVocabularyPreset);
+  }
 }
 
 function shuffle(words) {
@@ -365,4 +396,5 @@ document.addEventListener("keydown", (event) => {
 });
 
 if (hasHistoryPanel) renderHistory();
+initializeVocabularyPresets();
 updateWordCount();
