@@ -37,6 +37,7 @@ let showAllReviews = false;
 let shuffledWords = [];
 let currentIndex = 0;
 let lastSavedWords = null;
+let selectedPresetKey = null;
 
 function getWords() {
   return wordInput.value
@@ -53,9 +54,11 @@ function updateWordCount() {
 
 function selectVocabularyPreset(event) {
   const button = event.currentTarget;
-  const words = vocabularyPresets[button.dataset.preset];
+  const presetKey = button.dataset.preset;
+  const words = vocabularyPresets[presetKey];
   if (!words) return;
 
+  selectedPresetKey = presetKey;
   wordInput.value = words.join("\n");
   updateWordCount();
   wordInput.focus();
@@ -297,6 +300,15 @@ function areWordsUnchanged(words) {
   );
 }
 
+function isUnmodifiedPreset(words) {
+  const presetWords = vocabularyPresets[selectedPresetKey];
+  return (
+    presetWords !== undefined &&
+    words.length === presetWords.length &&
+    words.every((word, index) => word === presetWords[index])
+  );
+}
+
 function saveReview(words) {
   if (!hasHistoryPanel || areWordsUnchanged(words)) return;
 
@@ -338,7 +350,7 @@ function startReview(words = getWords(), saveToHistory = true) {
     return;
   }
 
-  if (saveToHistory) saveReview(words);
+  if (saveToHistory && !isUnmodifiedPreset(words)) saveReview(words);
   shuffledWords = shuffle(words);
   currentIndex = 0;
   completionMessage.hidden = true;
@@ -349,6 +361,7 @@ function startReview(words = getWords(), saveToHistory = true) {
 }
 
 function startSavedReview(review) {
+  selectedPresetKey = null;
   wordInput.value = review.words.join("\n");
   updateWordCount();
   lastSavedWords = [...review.words];
