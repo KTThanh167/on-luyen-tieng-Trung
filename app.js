@@ -1,6 +1,7 @@
 const setupPanel = document.querySelector("#setup-panel");
 const studyPanel = document.querySelector("#study-panel");
 const wordInput = document.querySelector("#word-input");
+const inputHintText = document.querySelector("#input-hint-text");
 const wordCount = document.querySelector("#word-count");
 const errorMessage = document.querySelector("#error-message");
 const progressCount = document.querySelector("#progress-count");
@@ -28,6 +29,7 @@ const vocabularyPresets = {
     "er", "i", "ia", "ie", "iao", "iou", "ian", "in", "ing", "iang", "iong",
   ],
 };
+const editableInputHint = "Mỗi từ một dòng. Bạn có thể ghi thêm nghĩa bên cạnh.";
 
 const hasHistoryPanel = Boolean(
   historyList && historyCount && historyEmpty && historyMessage && historyMoreButton,
@@ -53,6 +55,10 @@ function updateWordCount() {
   errorMessage.hidden = true;
 }
 
+function setInputHint(message) {
+  if (inputHintText) inputHintText.textContent = message;
+}
+
 function selectVocabularyPreset(event) {
   const button = event.currentTarget;
   const presetKey = button.dataset.preset;
@@ -61,6 +67,8 @@ function selectVocabularyPreset(event) {
 
   selectedPresetKey = presetKey;
   wordInput.value = words.join("\n");
+  wordInput.readOnly = true;
+  setInputHint("Bộ từ mẫu đã khóa, không thể chỉnh sửa. Bấm + để tạo bộ riêng.");
   updateWordCount();
   wordInput.focus();
 }
@@ -364,6 +372,8 @@ function startReview(words = getWords(), saveToHistory = true) {
 function startSavedReview(review) {
   selectedPresetKey = null;
   wordInput.value = review.words.join("\n");
+  wordInput.readOnly = false;
+  setInputHint(editableInputHint);
   updateWordCount();
   lastSavedWords = [...review.words];
   startReview(review.words, false);
@@ -391,8 +401,10 @@ function returnToList() {
 function createNewReview() {
   returnToList();
   wordInput.value = "";
+  wordInput.readOnly = false;
   lastSavedWords = null;
   selectedPresetKey = null;
+  setInputHint(editableInputHint);
   updateWordCount();
   wordInput.focus();
 }

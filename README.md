@@ -14,4 +14,6 @@ Mặc định lịch sử hiển thị ba bộ gần nhất; chọn **Xem thêm*
 Dùng nút `…` để đổi tên hoặc nút `×` để xóa một bộ sau khi xác nhận.
 Trong cùng phiên, nếu quay lại danh sách và bắt đầu lại mà không chỉnh sửa từ,
 hệ thống sẽ không tạo thêm bộ trùng; danh sách đã thay đổi sẽ được lưu thành bộ mới.
+Bộ mẫu tích hợp như Thanh mẫu và Vận mẫu chỉ dùng để ôn, không thể chỉnh sửa.
+Bấm nút `+` cạnh số bộ trong lịch sử để tạo danh sách cá nhân.
 

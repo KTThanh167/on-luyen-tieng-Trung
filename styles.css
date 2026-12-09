@@ -250,6 +250,12 @@ textarea:focus {
   box-shadow: 0 0 0 3px rgba(55, 104, 84, 0.1);
 }
 
+textarea:read-only {
+  border-color: #dfe5dc;
+  background: #f8f9f6;
+  cursor: default;
+}
+
 .input-hint {
   display: flex;
   align-items: center;
