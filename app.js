@@ -12,6 +12,7 @@ const completionMessage = document.querySelector("#completion-message");
 const cardCaption = document.querySelector("#card-caption");
 const historyList = document.querySelector("#history-list");
 const historyCount = document.querySelector("#history-count");
+const createReviewButton = document.querySelector("#history-create-button");
 const historyEmpty = document.querySelector("#history-empty");
 const historyMessage = document.querySelector("#history-message");
 const historyMoreButton = document.querySelector("#history-more-button");
@@ -387,9 +388,19 @@ function returnToList() {
   wordInput.focus();
 }
 
+function createNewReview() {
+  returnToList();
+  wordInput.value = "";
+  lastSavedWords = null;
+  selectedPresetKey = null;
+  updateWordCount();
+  wordInput.focus();
+}
+
 document.querySelector("#start-button").addEventListener("click", () => startReview());
 nextButton.addEventListener("click", showNextWord);
 document.querySelector("#back-button").addEventListener("click", returnToList);
+createReviewButton?.addEventListener("click", createNewReview);
 wordInput.addEventListener("input", updateWordCount);
 historyMoreButton?.addEventListener("click", toggleReviewHistory);
 

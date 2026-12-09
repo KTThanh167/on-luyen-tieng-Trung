@@ -354,6 +354,37 @@ textarea:focus {
   font-size: 10px;
 }
 
+.history-heading-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.history-create-button {
+  display: grid;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #dce7dc;
+  border-radius: 50%;
+  color: var(--green);
+  background: #fff;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.history-create-button:hover {
+  border-color: #b6cbbb;
+  background: #f0f3e9;
+}
+
+.history-create-button:focus-visible {
+  outline: 3px solid rgba(55, 104, 84, 0.3);
+  outline-offset: 2px;
+}
+
 .history-list {
   display: flex;
   max-height: 330px;
