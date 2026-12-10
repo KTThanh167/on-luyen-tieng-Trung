@@ -25,8 +25,10 @@ const vocabularyPresets = {
     "q", "x", "zh", "ch", "sh", "r", "z", "c", "s", "y", "w",
   ],
   "van-mau": [
-    "a", "ai", "ao", "an", "ang", "o", "ou", "ong", "e", "ei", "en", "eng",
-    "er", "i", "ia", "ie", "iao", "iou", "ian", "in", "ing", "iang", "iong",
+    "a", "o", "e", "i", "u", "ü",
+    "ai", "ei", "ao", "ou", "ia", "ie", "ua", "uo", "üe", "iao", "iou", "uai", "uei",
+    "an", "en", "in", "ün", "ian", "uan", "üan", "uen",
+    "ang", "eng", "ing", "ong", "iang", "uang", "iong", "ueng", "er",
   ],
 };
 const editableInputHint = "Mỗi từ một dòng. Bạn có thể ghi thêm nghĩa bên cạnh.";
